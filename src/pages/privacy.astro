@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
-const updated = '4 November 2026';
+const updated = '5 December 2026';
 ---
 <Base title="Privacy notice" path="/privacy/" description="How RED Project handles the personal data you send through redproject.id.">
   <section class="legal">
@@ -18,11 +18,16 @@ const updated = '4 November 2026';
         <h2>How long we keep it</h2>
         <p>Enquiries are kept for up to 24 months so we can follow up on the conversation, then deleted. You can ask us to delete them sooner.</p>
         <h2>Who processes it</h2>
-        <p>Form submissions are delivered by email through our web hosting provider, DomaiNesia. WhatsApp conversations are processed by WhatsApp (Meta) under its own terms.</p>
+        <p>Form submissions are delivered by email through our web hosting provider, DomaiNesia. WhatsApp conversations are processed by WhatsApp (Meta) under its own terms. Website usage data is processed by Google (Google Analytics) and Meta (Meta Pixel), as described below.</p>
         <h2>Your rights</h2>
         <p>You can ask to see, correct or delete the personal data we hold about you, or withdraw your consent, by emailing <a href={`mailto:${site.email}`} class="link-underline red">{site.email}</a>.</p>
         <h2>Cookies and analytics</h2>
-        <p>This website does not set advertising cookies. If we add analytics, we will update this notice before it goes live.</p>
+        <p>We use Google Tag Manager to load two tools on every page:</p>
+        <ul>
+          <li><strong>Google Analytics 4</strong> measures how visitors use the site (pages viewed, how long, which device and roughly where from) so we can improve it. It sets first-party cookies such as <code>_ga</code>.</li>
+          <li><strong>Meta Pixel</strong> measures visits that come from our Facebook and Instagram ads and lets us show our ads to people who have visited the site. It sets cookies such as <code>_fbp</code> and sends page-view events to Meta.</li>
+        </ul>
+        <p>These tools receive technical data such as your IP address, browser and device type, and the pages you visit. They do not receive what you type into the contact form. You can block or delete these cookies in your browser settings, use the <a href="https://tools.google.com/dlpage/gaoptout" class="link-underline red" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>, and manage ad preferences in your <a href="https://www.facebook.com/adpreferences" class="link-underline red" target="_blank" rel="noopener">Meta ad settings</a>.</p>
       </div>
     </div>
   </section>
@@ -33,5 +38,6 @@ const updated = '4 November 2026';
   .legal__inner { display: grid; gap: 20px; max-width: 860px; }
   .legal__body { display: grid; gap: 16px; margin-top: 24px; }
   .legal__body h2 { font-size: var(--step-1); font-weight: 700; margin-top: 16px; letter-spacing: -0.015em; }
-  .legal__body p { max-width: 68ch; color: var(--muted); }
+  .legal__body p, .legal__body li { max-width: 68ch; color: var(--muted); }
+  .legal__body ul { display: grid; gap: 10px; padding-left: 20px; margin: 0; }
 </style>

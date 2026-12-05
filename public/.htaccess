@@ -18,17 +18,26 @@ AddDefaultCharset utf-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Force HTTPS on the apex domain (keep ACME challenges reachable for AutoSSL).
+  # Force HTTPS (keep ACME challenges reachable for AutoSSL).
+  # Behind Cloudflare or another proxy the origin can see plain HTTP even when the
+  # visitor used HTTPS, so the proxy's forwarded-protocol headers count as HTTPS too.
+  # Without them, Cloudflare's "Flexible" SSL mode loops forever (301 to itself).
   RewriteCond %{REQUEST_URI} !^/\.well-known/
-  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP:CF-Visitor} !https
+  RewriteRule ^ https://redproject.id%{REQUEST_URI} [L,R=301]
+
+  # www -> apex.
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://redproject.id%{REQUEST_URI} [L,R=301]
 
   # Old WordPress URLs -> new pages (keeps inbound links and search results working).
-  RewriteRule ^about-us/?$ /about/ [L,R=301]
-  RewriteRule ^stories/?$ / [L,R=301]
-  RewriteRule ^(digitalmarketing|digitaltransformation|category|tag|author)(/.*)?$ / [L,R=301]
-  RewriteRule ^feed/?$ / [L,R=301]
+  # Absolute https targets: behind a proxy Apache may think the request was http.
+  RewriteRule ^about-us/?$ https://redproject.id/about/ [L,R=301]
+  RewriteRule ^stories/?$ https://redproject.id/ [L,R=301]
+  RewriteRule ^(digitalmarketing|digitaltransformation|category|tag|author)(/.*)?$ https://redproject.id/ [L,R=301]
+  RewriteRule ^feed/?$ https://redproject.id/ [L,R=301]
 
   # WordPress is gone for good: answer bot probes with 410 instead of serving anything.
   RewriteRule ^(wp-admin|wp-content|wp-includes)(/.*)?$ - [G,L]

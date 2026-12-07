@@ -5,8 +5,9 @@ import '@fontsource-variable/plus-jakarta-sans';
 import { Image } from 'astro:assets';
 import QRCode from 'qrcode';
 import logoWhite from '../assets/brand/logo-white.png';
+import mark from '../assets/brand/mark.png';
 import { site } from '../data/site';
-import { team, fullName, cardPath, type CardPerson } from '../data/team';
+import { team, fullName, cardPath, initials, type CardPerson } from '../data/team';
 import { url } from '../lib/url';
 
 export function getStaticPaths() {
@@ -69,6 +70,12 @@ const rows = [
         <a href={url('/')} class="logo in" data-track="website_logo" aria-label={`${site.name} website`}>
           <Image src={logoWhite} alt={site.name} width={120} loading="eager" />
         </a>
+        <div class="avatar in">
+          {p.photo
+            ? <Image src={p.photo} alt={name} width={192} height={192} loading="eager" />
+            : <span class="avatar__initials" aria-hidden="true">{initials(p)}</span>}
+          <span class="avatar__badge" aria-hidden="true"><Image src={mark} alt="" width={48} height={48} /></span>
+        </div>
         <h1 class="name in">
           <span>{p.firstName}</span>
           <span class="name__last">{p.lastName}</span>
@@ -197,8 +204,24 @@ const rows = [
   }
 
   .head { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; }
-  .logo { align-self: flex-start; margin-bottom: 36px; }
+  .logo { align-self: flex-start; margin-bottom: 28px; }
   .logo img { width: 120px; height: auto; }
+  .avatar { position: relative; width: 96px; height: 96px; margin-bottom: 20px; }
+  .avatar > img, .avatar__initials {
+    width: 100%; height: 100%; border-radius: 50%;
+    border: 2px solid var(--line); object-fit: cover;
+  }
+  .avatar__initials {
+    display: grid; place-items: center;
+    background: var(--surface-2); font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .avatar__badge {
+    position: absolute; right: -4px; bottom: -4px;
+    display: grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--bg);
+  }
+  .avatar__badge img { width: 24px; height: 24px; }
   .name {
     margin: 0;
     display: flex; flex-direction: column;
@@ -286,6 +309,7 @@ const rows = [
     .head .in:nth-child(2) { animation-delay: 0.06s; }
     .head .in:nth-child(3) { animation-delay: 0.12s; }
     .head .in:nth-child(4) { animation-delay: 0.16s; }
+    .head .in:nth-child(5) { animation-delay: 0.18s; }
     .save { animation-delay: 0.2s; }
     .list li:nth-child(1) { animation-delay: 0.24s; }
     .list li:nth-child(2) { animation-delay: 0.28s; }

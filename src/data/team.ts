@@ -5,9 +5,12 @@
 // These pages are deliberately unlisted: noindex meta, not in the sitemap, not linked from
 // the site, and not named in robots.txt (listing them there would advertise them).
 //
-// Photos: square, at least 192x192, in src/assets/team/. Without one the card shows initials.
+// Photos: square, at least 192x192 (400x400 preferred), cropped on the face, in src/assets/team/.
+// Without one the card shows initials.
 
 import type { ImageMetadata } from 'astro';
+import rezkyPhoto from '../assets/team/rezky.webp';
+import davitPhoto from '../assets/team/davit.webp';
 import edgarPhoto from '../assets/team/edgar.webp';
 
 export interface CardPerson {
@@ -28,6 +31,7 @@ export const team: CardPerson[] = [
     title: 'Head of Creative',
     email: 'rezky@redproject.id',
     phone: { number: '6287883647771', display: '+62 8788-364-7771' },
+    photo: rezkyPhoto,
   },
   {
     slug: 'davit',
@@ -36,6 +40,7 @@ export const team: CardPerson[] = [
     title: 'Head of Operations',
     email: 'davit@redproject.id',
     phone: { number: '6281806649221', display: '+62 818-0664-9221' },
+    photo: davitPhoto,
   },
   {
     slug: 'edgar',

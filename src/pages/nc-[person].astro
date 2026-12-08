@@ -72,7 +72,7 @@ const rows = [
         </a>
         <div class="avatar in">
           {p.photo
-            ? <Image src={p.photo} alt={name} width={192} height={192} loading="eager" />
+            ? <Image src={p.photo} alt={name} width={96} height={96} densities={[2, 3]} loading="eager" />
             : <span class="avatar__initials" aria-hidden="true">{initials(p)}</span>}
           <span class="avatar__badge" aria-hidden="true"><Image src={mark} alt="" width={48} height={48} /></span>
         </div>

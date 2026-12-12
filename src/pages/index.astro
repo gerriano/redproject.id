@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import ClientWall from '../components/ClientWall.astro';
 import Stats from '../components/Stats.astro';
-import { heroWords, painPoints, pillars, practices, steps, advantages, faqs, waLink } from '../data/site';
+import { heroWords, painPoints, pillars, practices, steps, advantages, faqs, consultPath } from '../data/site';
 import { url } from '../lib/url';
 import heroBand from '../assets/hero/hero-home.jpg';
 import imgStrategy from '../assets/hero/hero-about-us.jpg';
@@ -36,7 +36,7 @@ const faqLd = {
           We help SMEs and national brands make digital <span class="visually-hidden">reliable, measurable and adjustable</span><span class="cycler" data-cycler aria-hidden="true">{heroWords.map((w, i) => (<span class={`cycler__word ${i === 0 ? 'is-active' : ''}`}>{w}</span>))}</span>, from strategy to execution.
         </p>
         <div class="hero__actions" data-hero-fade>
-          <a href={waLink()} class="btn btn--red" target="_blank" rel="noopener" data-magnetic data-cursor>Book a free consultation <Arrow /></a>
+          <a href={url(consultPath)} class="btn btn--red" data-magnetic data-cursor>Book a free consultation <Arrow /></a>
           <a href="#services" class="btn btn--ghost" data-cursor>See services</a>
         </div>
       </div>
@@ -250,7 +250,7 @@ const faqLd = {
     .pillars.is-horizontal .pillars__track { display: flex; width: max-content; gap: 0; }
     .pillars.is-horizontal .pillar { width: min(74vw, 1000px); flex-shrink: 0; padding: 40px 64px 48px 0; }
     .pillars.is-horizontal .pillar + .pillar { padding-left: 64px; }
-    .pillars.is-horizontal .pillar__title { font-size: clamp(4.5rem, 8.6vw, 9.25rem); }
+    .pillars.is-horizontal .pillar__title { font-size: clamp(4rem, 6.8vw, 7.5rem); }
   }
 
   /* SERVICES */

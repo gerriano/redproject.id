@@ -15,8 +15,9 @@
   --red-ink: #b5121b; /* red text on paper, AA contrast */
   --white: #f7f7f5;
 
-  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  /* Labels, numbers and metadata: same brand face (Poppins), set smaller and tracked. */
+  --font-mono: var(--font-sans);
 
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
@@ -107,7 +108,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .h3 { font-weight: 700; font-size: var(--step-2); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
 .lead { font-size: var(--step-1); line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
 .muted { color: var(--muted); }
-.mono { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.02em; }
+.mono { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.03em; }
 .red { color: var(--red); }
 
 /* Buttons */

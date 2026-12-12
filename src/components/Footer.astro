@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/logo-white.png';
-import { site, nav, waLink, marquee } from '../data/site';
+import { site, nav, consultPath, marquee } from '../data/site';
 import { url } from '../lib/url';
 import Arrow from './Arrow.astro';
 
@@ -15,10 +15,10 @@ const year = new Date().getFullYear();
       <p class="eyebrow">Free · No obligation · Up to 60 minutes</p>
       <h2 class="footer-cta__title" data-split>Let's grow your<br />business <span class="nowrap">further<span class="red">.</span></span></h2>
       <div class="footer-cta__actions" data-reveal>
-        <a href={waLink()} class="btn btn--red" target="_blank" rel="noopener" data-magnetic data-cursor>
-          Book on WhatsApp <Arrow />
+        <a href={url(consultPath)} class="btn btn--red" data-magnetic data-cursor>
+          Book a free consultation <Arrow />
         </a>
-        <a href={url('/contact/')} class="btn btn--ghost" data-magnetic data-cursor>Send us a brief <Arrow /></a>
+        <a href={`mailto:${site.email}`} class="btn btn--ghost" data-magnetic data-cursor>Email us <Arrow /></a>
       </div>
     </div>
   )}
@@ -47,7 +47,6 @@ const year = new Date().getFullYear();
       <p class="mono muted">Contact</p>
       <ul role="list">
         <li><a href={`mailto:${site.email}`} class="link-underline">{site.email}</a></li>
-        <li><a href={waLink()} target="_blank" rel="noopener" class="link-underline">WhatsApp {site.whatsapp.display}</a></li>
         <li class="muted">{site.location}</li>
       </ul>
     </div>

@@ -1,7 +1,11 @@
 ---
 // Digital name card: /nc-rezky, /nc-davit, /nc-edgar (the URLs printed as QR codes).
 // Standalone mobile page: no site header/footer, never indexed (see src/data/team.ts).
-import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/poppins/800.css';
 import { Image } from 'astro:assets';
 import QRCode from 'qrcode';
 import logoWhite from '../assets/brand/logo-white.png';
@@ -170,7 +174,7 @@ const rows = [
     --muted: #a6a4a0;
     --red: #dd1f29;
     --red-hover: #c41a23;
-    --font: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

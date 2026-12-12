@@ -38,6 +38,8 @@ AddDefaultCharset utf-8
   RewriteRule ^stories/?$ https://redproject.id/ [L,R=301]
   RewriteRule ^(digitalmarketing|digitaltransformation|category|tag|author)(/.*)?$ https://redproject.id/ [L,R=301]
   RewriteRule ^feed/?$ https://redproject.id/ [L,R=301]
+  # The 2024 intro deck listed a WhatsApp number that is no longer active.
+  RewriteRule ^introduction-deck\.pdf$ https://redproject.id/contact/ [L,R=301]
 
   # Digital name cards: the printed QR codes point to /nc-<name> with no trailing slash.
   # Serve the page directly instead of letting mod_dir add the slash with a redirect,

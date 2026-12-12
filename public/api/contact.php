@@ -102,7 +102,7 @@ if ($fh !== false) {
     if (count($hits) >= RATE_LIMIT) {
         flock($fh, LOCK_UN);
         fclose($fh);
-        respond(429, false, 'Too many messages from your connection. Please try again later or reach us on WhatsApp.');
+        respond(429, false, 'Too many messages from your connection. Please try again later or email ' . RECIPIENT . '.');
     }
     $hits[] = $now;
     ftruncate($fh, 0);
@@ -132,7 +132,7 @@ if ((function_exists('mb_strlen') ? mb_strlen($message, 'UTF-8') : strlen($messa
     $errors[] = 'a short message (at least 10 characters)';
 }
 if ($phone !== '' && !preg_match('/^[0-9+()\-\s.]{6,30}$/', $phone)) {
-    $errors[] = 'a valid WhatsApp number (or leave it empty)';
+    $errors[] = 'a valid phone number (or leave it empty)';
 }
 if ($consent !== 'yes') {
     $errors[] = 'your consent to be contacted';
@@ -149,7 +149,7 @@ $body = implode("\n", [
     'Name:      ' . $name,
     'Company:   ' . ($company !== '' ? $company : '-'),
     'Email:     ' . $email,
-    'WhatsApp:  ' . ($phone !== '' ? $phone : '-'),
+    'Phone/WA:  ' . ($phone !== '' ? $phone : '-'),
     'Interest:  ' . ($interest !== '' ? $interest : 'Not sure yet'),
     '',
     'Message:',
@@ -172,7 +172,7 @@ $headers = implode("\r\n", [
 $sent = @mail(RECIPIENT, encodeHeader($subject), $body, $headers, '-f' . FROM_ADDRESS);
 if (!$sent) {
     error_log('[redproject contact] mail() returned false');
-    respond(500, false, 'We could not send your message right now. Please reach us on WhatsApp or email ' . RECIPIENT . '.');
+    respond(500, false, 'We could not send your message right now. Please email us at ' . RECIPIENT . '.');
 }
 
 respond(200, true);

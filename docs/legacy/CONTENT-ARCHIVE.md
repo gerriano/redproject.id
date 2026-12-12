@@ -7,7 +7,7 @@ truth for everything worth keeping from the old site.
 - Visual UI-UX audit (screenshots, anatomy, critique): Claude Artifact "RED Project UI-UX Map"
   — https://claude.ai/artifact/3AmSdBBVVjGWX6T83vvGhS (private; share it from the Artifact page if needed)
 - Source of page text: WP Rocket page cache (rendered HTML, 2026-03-17 → 2026-03-19)
-- Source of sales messaging: `public/introduction-deck.pdf` (8 pages, Bahasa Indonesia)
+- Source of sales messaging: `docs/legacy/introduction-deck.pdf` (8 pages, Bahasa Indonesia)
 - Theme: Harington 1.9.1 by ClaPat (+ child theme), WordPress 6.9.x
 - **No code from the old site is reused.** Only images, logos and the PDF were carried over,
   after verifying they contain no embedded code.
@@ -147,7 +147,7 @@ Article template: dark background, H1, category links, H4 sub-sections, tags, pr
 
 ---
 
-## 5. Introduction deck (`public/introduction-deck.pdf`, Bahasa Indonesia)
+## 5. Introduction deck (`docs/legacy/introduction-deck.pdf`, Bahasa Indonesia)
 
 1. **Cover** — Hai, Kami Adalah RED Project · Digital Consultant · Siap membantu bisnis Anda tetap relevan dengan digitalisasi.
 2. **Apakah Anda sedang berada di posisi ini?**
@@ -182,7 +182,7 @@ Article template: dark background, H1, category links, H4 sub-sections, tags, pr
    - Apakah setelah konsultasi harus langsung deal? — Tidak, Anda bebas menentukan dan bernegosiasi dengan tim kami terkait service yang dirasa tepat untuk Anda.
    - Closing: Let's grow your business even further with us! → Klik untuk WhatsApp
 
-WhatsApp link in deck: `https://wa.me/6281290905733`
+WhatsApp link in deck: `https://wa.me/6281290905733` (inactive since Dec 2026; removed from the website, and `/introduction-deck.pdf` now redirects to `/contact/`)
 
 ---
 

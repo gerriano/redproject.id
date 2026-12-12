@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-black.png';
 import logoWhite from '../assets/brand/logo-white.png';
-import { nav, waLink } from '../data/site';
+import { nav, consultPath } from '../data/site';
 import { url } from '../lib/url';
 ---
 <header class="site-header" data-header>
@@ -19,7 +19,7 @@ import { url } from '../lib/url';
       </ul>
     </nav>
 
-    <a href={waLink()} class="btn btn--red header-cta" target="_blank" rel="noopener" data-magnetic data-cursor>
+    <a href={url(consultPath)} class="btn btn--red header-cta" data-magnetic data-cursor>
       Free consultation
     </a>
 
@@ -38,7 +38,7 @@ import { url } from '../lib/url';
           <li style={`--i:${i}`}><a href={url(item.href)} data-menu-link>{item.label}</a></li>
         ))}
       </ul>
-      <a href={waLink()} class="btn btn--red" target="_blank" rel="noopener">Book a free consultation</a>
+      <a href={url(consultPath)} class="btn btn--red" data-menu-link>Book a free consultation</a>
     </div>
   </div>
 </header>

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Arrow from '../components/Arrow.astro';
-import { site, waLink, practices } from '../data/site';
+import { site, practices } from '../data/site';
 import { url } from '../lib/url';
 
 const formMode = import.meta.env.PUBLIC_FORM_MODE === 'demo' ? 'demo' : 'live';
@@ -11,27 +11,30 @@ const interests = practices.flatMap((p) => p.services.map((s) => s.title));
 <Base
   title="Contact"
   path="/contact/"
-  description="Book a free consultation with RED Project on WhatsApp, or send us a brief. We reply within one working day."
+  description="Book a free consultation with RED Project. Send us a brief and we will get back to you within one working day."
   footerCta={false}
 >
   <PageHero
     eyebrow="Contact"
     title="Let's talk"
-    lead="The fastest route is a free consultation on WhatsApp. Prefer writing? Send a brief and we'll reply within one working day."
+    lead="Book a free consultation: tell us a little about your business and goals, and we'll get back to you within one working day to schedule a call."
   />
 
   <section class="contact">
     <div class="container contact__grid">
       <aside class="contact__aside">
-        <a href={waLink()} class="wa-card" target="_blank" rel="noopener" data-cursor data-reveal>
-          <span class="mono">Recommended</span>
-          <strong>Free consultation on WhatsApp</strong>
-          <span class="muted">No cost · Flexible schedule · Google Meet · Up to 60 minutes</span>
-          <span class="wa-card__cta">Chat now <Arrow /></span>
-        </a>
+        <div class="wa-card" data-reveal>
+          <span class="mono">Free consultation</span>
+          <strong>How it works</strong>
+          <ol class="wa-card__steps" role="list">
+            <li><span class="mono">01</span> Send the brief on this page.</li>
+            <li><span class="mono">02</span> We reply within one working day.</li>
+            <li><span class="mono">03</span> A free call of up to 60 minutes on Google Meet.</li>
+          </ol>
+          <span class="muted">No cost · No obligation</span>
+        </div>
         <dl class="contact__details" data-reveal>
           <div><dt class="mono muted">Email</dt><dd><a href={`mailto:${site.email}`} class="link-underline">{site.email}</a></dd></div>
-          <div><dt class="mono muted">WhatsApp</dt><dd><a href={waLink()} target="_blank" rel="noopener" class="link-underline">{site.whatsapp.display}</a></dd></div>
           <div><dt class="mono muted">Based in</dt><dd>{site.location}</dd></div>
           <div><dt class="mono muted">Follow</dt><dd class="contact__social">{site.social.map((s) => (<a href={s.href} target="_blank" rel="noopener" class="link-underline">{s.label}</a>))}</dd></div>
         </dl>
@@ -39,6 +42,7 @@ const interests = practices.flatMap((p) => p.services.map((s) => s.title));
 
       <form
         class="brief"
+        id="brief"
         method="post"
         action={url('/api/contact.php')}
         data-contact-form
@@ -63,7 +67,7 @@ const interests = practices.flatMap((p) => p.services.map((s) => s.title));
             <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" />
           </div>
           <div class="field">
-            <label for="f-phone">WhatsApp number</label>
+            <label for="f-phone">Phone / WhatsApp</label>
             <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+62" />
           </div>
         </div>
@@ -126,7 +130,7 @@ const interests = practices.flatMap((p) => p.services.map((s) => s.title));
       }
 
       if (form.dataset.mode === 'demo') {
-        setStatus('This is the staging preview, so the form is not connected yet. Please use WhatsApp or email for now.', 'info');
+        setStatus('This is the staging preview, so the form is not connected yet. Please email us for now.', 'info');
         return;
       }
 
@@ -140,9 +144,9 @@ const interests = practices.flatMap((p) => p.services.map((s) => s.title));
           window.location.href = form.dataset.success || '/thank-you/';
           return;
         }
-        setStatus(data.error || 'Something went wrong on our side. Please try again, or reach us on WhatsApp.', 'error');
+        setStatus(data.error || 'Something went wrong on our side. Please try again, or email us.', 'error');
       } catch {
-        setStatus('We could not reach the server. Check your connection and try again, or reach us on WhatsApp.', 'error');
+        setStatus('We could not reach the server. Check your connection and try again, or email us.', 'error');
       }
       button.disabled = false;
       label.textContent = 'Send brief';
@@ -160,9 +164,10 @@ const interests = practices.flatMap((p) => p.services.map((s) => s.title));
   .wa-card .mono { color: var(--red); }
   .wa-card__cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 600; }
   .wa-card__cta :global(svg) { width: 18px; transition: transform 0.4s var(--ease-out); }
-  .wa-card:hover { background: var(--red); }
-  .wa-card:hover .mono, .wa-card:hover .muted { color: var(--white); }
-  .wa-card:hover .wa-card__cta :global(svg) { transform: translateX(6px); }
+  .wa-card__steps { display: grid; gap: 10px; margin: 6px 0 4px; padding: 0; list-style: none; }
+  .wa-card__steps li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: baseline; }
+  .wa-card__steps .mono { color: var(--red); }
+  .brief { scroll-margin-top: calc(var(--header-h) + 24px); }
   .contact__details { display: grid; gap: 18px; }
   .contact__details dd { font-weight: 600; margin-top: 4px; }
   .contact__social { display: flex; gap: 18px; }

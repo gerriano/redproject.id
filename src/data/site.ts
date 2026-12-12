@@ -10,11 +10,6 @@ export const site = {
     'RED Project is a 360° digital consultancy from Indonesia. We help SMEs and national brands build websites, measure marketing and grow with data, from strategy to execution.',
   url: 'https://redproject.id',
   email: 'info@redproject.id',
-  whatsapp: {
-    number: '6281290905733',
-    display: '+62 812-9090-5733',
-    message: "Hi RED Project, I'd like to book a free consultation.",
-  },
   social: [
     { label: 'Instagram', href: 'https://www.instagram.com/redproject.indonesia/' },
     { label: 'Facebook', href: 'https://www.facebook.com/redproject.indonesia' },
@@ -22,8 +17,8 @@ export const site = {
   location: 'Jakarta, Indonesia', // VERIFY: office address was on the lost contact page
 };
 
-export const waLink = (message = site.whatsapp.message) =>
-  `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
+// Every "book a consultation" call to action goes to the brief form on the contact page.
+export const consultPath = '/contact/#brief';
 
 export const nav = [
   { label: 'Home', href: '/' },
